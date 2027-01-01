@@ -6,7 +6,7 @@ from github_agent.server import app as github_a2a_app
 from main_agent.orchestrator import process_question
 from shared.config import APP_HOST, APP_PORT
 
-app = FastAPI(title="Multi-Agent Weather and GitHub Demo", version="2.0.0")
+app = FastAPI(title="Replit-Agent Weather and GitHub Demo", version="2.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
 
 # Each logical agent has its own A2A endpoint and Agent Card, mounted in this deployment.
@@ -20,7 +20,7 @@ class AskRequest(BaseModel):
 
 @app.get("/health")
 async def health():
-    return {"status": "ok", "service": "multi-agent-demo"}
+    return {"status": "ok", "service": "replit-agent-demo"}
 
 
 @app.post("/ask")
