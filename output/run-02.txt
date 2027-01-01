@@ -1,0 +1,63 @@
+This agent gets the weather and saves the results to Github.
+
+Testing instructions are at the bottom.
+
+TERM - 1
+
+python -m venv .venv
+.venv\Scripts\activate
+
+python -m pip install --upgrade pip
+
+pip install -r requirements.txtpip install -r requirements.txt
+
+(.venv) PS C:\Workspaces\replit_multi_agent> python main.py
+
+===
+
+TERM - 2
+
+(.venv) PS C:\Workspaces\replit_multi_agent> .\test_agents.ps1
+
+TEST 1: HEALTH CHECK
+{
+    "status":  "ok",
+    "service":  "replit-agent-demo"
+}
+HEALTH CHECK PASSED
+
+========================================
+TEST: WEATHER ONLY
+========================================
+
+RESPONSE:
+
+TEST PASSED
+
+========================================
+TEST: GITHUB ONLY
+========================================
+
+RESPONSE:
+
+TEST PASSED
+
+========================================
+TEST: WEATHER AND GITHUB
+========================================
+
+RESPONSE:
+
+TEST PASSED
+
+========================================
+TEST SUMMARY
+========================================
+Weather Only: PASSED
+GitHub Only: PASSED
+Weather + GitHub: PASSED
+
+Passed: 3 / 3
+Failed: 0 / 3
+
+===

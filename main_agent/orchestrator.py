@@ -9,7 +9,14 @@ GITHUB_URL = f"{INTERNAL_BASE_URL}/github"
 
 def is_weather_request(question: str) -> bool:
     q = question.lower()
-    return any(word in q for word in ("weather", "temperature", "forecast", "humidity"))
+
+    # Remove filenames before checking for weather keywords
+    q = re.sub(r'\b[\w.-]+\.json\b', '', q)
+
+    return any(
+        word in q
+        for word in ("weather", "temperature", "forecast", "humidity")
+    )
 
 
 def is_github_request(question: str) -> bool:
